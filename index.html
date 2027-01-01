@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Атлас дефіцитів живлення: Соняшник — Школа LSP</title>
+    <!-- Шрифти Google Fonts: Montserrat для заголовків, бейджів і символів; PT Sans для основного тексту -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"PT Sans"', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        lspBg: '#F7F5F0',
+                        lspDark: '#1B432C',
+                        lspMid: '#2E6F40',
+                        lspGreen: '#36a05e',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F7F5F0;
+            color: #1B432C;
+            font-family: 'PT Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Об'ємна глянцева 3D-кулька (сфера) у стилі атласу кукурудзи */
+        .element-sphere {
+            position: relative;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: #FFFFFF;
+            background: radial-gradient(circle at 32% 28%, var(--c-light, #a78bfa) 0%, var(--c-mid, #8b5cf6) 45%, var(--c-dark, #5b21b6) 100%);
+            box-shadow:
+                inset -3px -5px 10px rgba(0, 0, 0, 0.24),
+                inset 2px 3px 6px rgba(255, 255, 255, 0.42),
+                0 6px 14px var(--c-shadow, rgba(27, 67, 44, 0.22));
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Глянцевий верхній відблиск (glossy highlight) */
+        .element-sphere::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 16%;
+            width: 48%;
+            height: 28%;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.08) 100%);
+            transform: rotate(-22deg);
+            pointer-events: none;
+        }
+
+        /* М'який нижній рефлекс для додаткового об'єму */
+        .element-sphere::after {
+            content: '';
+            position: absolute;
+            bottom: 8%;
+            right: 16%;
+            width: 34%;
+            height: 16%;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.14);
+            filter: blur(2px);
+            transform: rotate(-18deg);
+            pointer-events: none;
+        }
+
+        .element-card:hover .element-sphere {
+            transform: scale(1.07);
+        }
+
+        /* Міні-сфери (кольорові крапки) для блоків «З чим плутають», «Синергізм», «Антагонізм» */
+        .mini-sphere {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 32% 28%, var(--c-light, #a78bfa) 0%, var(--c-mid, #8b5cf6) 50%, var(--c-dark, #5b21b6) 100%);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), inset 0.5px 1px 1.5px rgba(255, 255, 255, 0.6);
+            flex-shrink: 0;
+        }
+
+        /* Анімація появи модального вікна */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.97) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.2s ease-out forwards;
+        }
+
+        /* Акуратний скролбар */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#F7F5F0]">
+
+    <!-- Шапка атласу та панель навігації -->
+    <div class="w-full bg-white border-b border-[#2E6F40]/15 shadow-sm">
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6">
+            <header>
+                <!-- Верхній брендовий рядок -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#2E6F40]/15">
+                    <div class="flex items-center gap-3 select-none">
+                        <div class="w-10 h-10 rounded-xl bg-[#1B432C] flex items-center justify-center shadow-sm">
+                            <span class="font-heading text-sm font-extrabold text-[#36a05e]">LSP</span>
+                        </div>
+                        <div class="leading-tight">
+                            <span class="font-heading text-base sm:text-lg font-extrabold tracking-tight text-[#1B432C] block">
+                                Школа LSP • Модуль 1: Сила живого ґрунту
+                            </span>
+                            <span class="text-[11px] sm:text-xs font-bold text-[#2E6F40] uppercase tracking-wider">
+                                Інтерактивний атлас дефіцитів живлення соняшнику (12 елементів)
+                            </span>
+                        </div>
+                    </div>
+
+                    <span class="font-heading inline-flex items-center px-4 py-1.5 rounded-full bg-[#1B432C] text-white text-xs sm:text-sm font-bold tracking-wider uppercase shadow-sm shrink-0">
+                        МОДУЛЬ 1
+                    </span>
+                </div>
+
+                <!-- Заголовок, підзаголовок та поле пошуку -->
+                <div class="mt-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div>
+                        <h1 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1B432C] tracking-tight">
+                            Атлас дефіцитів живлення: Соняшник
+                        </h1>
+                        <p class="mt-1.5 text-sm sm:text-base text-slate-700">
+                            Інтерактивний довідник за ярусами та стадіями • Діагностика за листком, pH, синергізм, антагонізм і форми азоту
+                        </p>
+                    </div>
+
+                    <!-- Швидкий пошук -->
+                    <div class="w-full lg:w-80 relative">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                        </svg>
+                        <input
+                            type="search"
+                            id="search-input"
+                            placeholder="Пошук за назвою, символом або симптомом..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F7F5F0] border border-[#2E6F40]/25 text-sm text-[#1B432C] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#36a05e] focus:border-[#36a05e] transition-all"
+                        >
+                    </div>
+                </div>
+            </header>
+
+            <!-- 5 фільтрів-кнопок -->
+            <nav class="flex flex-wrap items-center gap-2 mt-6" aria-label="Фільтр елементів за локалізацією">
+                <button data-filter="all" type="button" class="filter-btn font-heading px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border-2 border-[#1B432C] bg-[#1B432C] text-white shadow-sm">
+                    Усі (12)
+                </button>
+                <button data-filter="lower" type="button" class="filter-btn font-heading px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border-2 border-slate-200 bg-[#F7F5F0] text-[#1B432C] hover:border-[#36a05e] hover:bg-emerald-50">
+                    Зрілі / нижні листки (4)
+                </button>
+                <button data-filter="upper" type="button" class="filter-btn font-heading px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border-2 border-slate-200 bg-[#F7F5F0] text-[#1B432C] hover:border-[#36a05e] hover:bg-emerald-50">
+                    Молоді / верхні листки та точка росту (7)
+                </button>
+                <button data-filter="seedling" type="button" class="filter-btn font-heading px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border-2 border-slate-200 bg-[#F7F5F0] text-[#1B432C] hover:border-[#36a05e] hover:bg-emerald-50">
+                    Стадія розсади / вся рослина (1)
+                </button>
+                <button data-filter="verify" type="button" class="filter-btn font-heading px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border-2 border-amber-300 bg-amber-50 text-amber-900 hover:border-amber-500 hover:bg-amber-100">
+                    Потребують верифікації в полі (5)
+                </button>
+            </nav>
+
+            <!-- Перехресне посилання на інструмент взаємодій елементів -->
+            <div class="mt-4 pt-3.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <p class="text-slate-600">
+                    <span class="font-heading font-bold text-[#1B432C]">Діагностика причин:</span>
+                    кожна картка містить робочий коридор <span class="font-bold text-[#1B432C]">pH</span>, синергізм (<span class="font-bold text-emerald-700">+</span>), антагонізм (<span class="font-bold text-rose-700">−</span>) та блок «З чим плутають».
+                </p>
+                <a
+                    href="https://lsp-nutrient-interactions.singingchestnut128.chatgpt.site/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-heading inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 hover:bg-[#36a05e] text-[#1B432C] hover:text-white border border-[#36a05e]/40 font-bold text-xs transition-all"
+                >
+                    <span>Інтерактивний інструмент взаємодій елементів</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основна сітка карток -->
+    <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
+        <div id="elements-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- Картки генеруються через JavaScript -->
+        </div>
+
+        <!-- Повідомлення, якщо пошук не дав результатів -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+            <p class="font-heading text-lg font-bold text-[#1B432C]">Нічого не знайдено</p>
+            <p class="text-sm text-slate-600 mt-1">Спробуйте інший запит або скиньте фільтр на «Усі (12)».</p>
+            <button id="reset-filters-btn" type="button" class="mt-4 font-heading px-5 py-2 rounded-full bg-[#1B432C] text-white text-xs font-bold hover:bg-[#2E6F40] transition-colors cursor-pointer">
+                Показати всі 12 елементів
+            </button>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="w-full bg-white border-t border-[#2E6F40]/15 py-5 mt-6">
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
+            <span class="font-heading font-bold text-[#1B432C]">Школа LSP • Модуль 1: Сила живого ґрунту</span>
+            <a
+                href="https://lsp-nutrient-interactions.singingchestnut128.chatgpt.site/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-heading font-bold text-[#2E6F40] hover:text-[#36a05e] transition-colors"
+            >
+                Інтерактивна карта взаємодій елементів ↗
+            </a>
+        </div>
+    </footer>
+
+    <!-- Прихований input для локального завантаження фото через FileReader -->
+    <input type="file" id="hidden-file-input" accept="image/*" class="hidden">
+
+    <!-- Модальне вікно детального перегляду -->
+    <div id="element-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[#1B432C]/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-animate w-full max-w-4xl max-h-[92vh] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+            <!-- Верхня панель модалки з великою 3D-кулькою -->
+            <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-200 bg-[#F7F5F0]/70">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <span id="modal-sphere" class="element-sphere w-14 h-14 text-lg shrink-0">N</span>
+                    <div class="min-w-0">
+                        <h2 id="modal-title" class="font-heading text-lg sm:text-xl font-extrabold text-[#1B432C] truncate">Азот (N)</h2>
+                        <div id="modal-badges" class="flex flex-wrap items-center gap-1.5 mt-1"></div>
+                    </div>
+                </div>
+                <button id="modal-close-btn" type="button" aria-label="Закрити вікно" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-[#1B432C] hover:border-[#36a05e] flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Контент модалки зі скролом -->
+            <div class="p-5 sm:p-6 overflow-y-auto custom-scroll flex-1">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <!-- Ліва колонка: Фото на #FFFFFF -->
+                    <div class="md:col-span-5 flex flex-col gap-3">
+                        <div id="modal-image-container" class="w-full aspect-square bg-white rounded-2xl border-2 border-slate-200 overflow-hidden flex items-center justify-center p-3">
+                            <!-- Динамічне фото або акуратна рамка очікування -->
+                        </div>
+                        <button id="modal-upload-btn" type="button" class="w-full font-heading py-2.5 px-3 rounded-xl bg-[#F7F5F0] hover:bg-emerald-50 text-[#1B432C] border border-[#2E6F40]/25 text-xs font-bold transition-colors cursor-pointer">
+                            Завантажити локальне фото для перегляду
+                        </button>
+                    </div>
+
+                    <!-- Права колонка: Діагностика -->
+                    <div class="md:col-span-7 flex flex-col gap-4">
+                        <!-- Повний опис симптомів -->
+                        <div class="bg-[#F7F5F0]/70 rounded-xl p-4 border border-slate-200/80">
+                            <h3 class="font-heading text-xs font-extrabold uppercase tracking-wider text-[#2E6F40] mb-1.5">Симптоми дефіциту</h3>
+                            <p id="modal-description" class="text-sm sm:text-base text-[#1B432C] leading-relaxed"></p>
+                        </div>
+
+                        <!-- Блок «З чим плутають» із міні-сферами -->
+                        <div class="bg-amber-50/80 rounded-xl p-3.5 border border-amber-200">
+                            <h3 class="font-heading text-xs font-extrabold uppercase tracking-wider text-amber-900 mb-1.5">З чим плутають</h3>
+                            <div id="modal-confuse" class="space-y-1.5 text-xs sm:text-sm text-amber-950 leading-relaxed"></div>
+                        </div>
+
+                        <!-- Візуальна горизонтальна шкала pH 4.0–8.5 -->
+                        <div class="bg-white rounded-xl p-4 border border-slate-200">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <h3 class="font-heading text-xs font-extrabold uppercase tracking-wider text-[#1B432C]">Доступність за pH ґрунту</h3>
+                                <span id="modal-ph-label" class="font-heading text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#1B432C]">pH 6.0–7.5</span>
+                            </div>
+                            <div class="relative h-5 rounded-full bg-gradient-to-r from-rose-300 via-amber-200 via-emerald-300 to-sky-300 border border-slate-200 overflow-hidden">
+                                <div id="modal-ph-bar" class="absolute top-0 bottom-0 bg-[#1B432C]/80 border-x-2 border-white shadow-inner transition-all duration-300" style="left: 44%; width: 33%;"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] font-bold text-slate-500 mt-1 px-0.5">
+                                <span>4.0</span>
+                                <span>5.0</span>
+                                <span>6.0</span>
+                                <span>7.0</span>
+                                <span>8.0</span>
+                                <span>8.5</span>
+                            </div>
+                            <p id="modal-ph-risk" class="text-xs text-slate-600 mt-2"></p>
+                        </div>
+
+                        <!-- Синергізм (+) та Антагонізм (−) із міні-сферами -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="bg-emerald-50/80 rounded-xl p-3.5 border border-emerald-200">
+                                <h3 class="font-heading text-xs font-extrabold uppercase tracking-wider text-emerald-900 mb-2">+ Синергізм</h3>
+                                <ul id="modal-synergy" class="space-y-1.5 text-xs sm:text-sm text-emerald-950 leading-snug"></ul>
+                            </div>
+                            <div class="bg-rose-50/80 rounded-xl p-3.5 border border-rose-200">
+                                <h3 class="font-heading text-xs font-extrabold uppercase tracking-wider text-rose-900 mb-2">− Антагонізм</h3>
+                                <ul id="modal-antagonism" class="space-y-1.5 text-xs sm:text-sm text-rose-950 leading-snug"></ul>
+                            </div>
+                        </div>
+
+                        <!-- Інтерактивний перемикач форми азоту (NH₄⁺ vs NO₃⁻) -->
+                        <div id="modal-nform-box" class="hidden bg-[#F7F5F0] rounded-xl p-4 border border-[#2E6F40]/25">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                                <h3 class="font-heading text-xs font-extrabold uppercase tracking-wider text-[#1B432C]">Вплив форми азоту</h3>
+                                <div class="inline-flex rounded-full bg-white p-0.5 border border-slate-200">
+                                    <button id="nform-nh4-btn" type="button" class="font-heading px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer bg-[#1B432C] text-white">NH₄⁺</button>
+                                    <button id="nform-no3-btn" type="button" class="font-heading px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-slate-600 hover:text-[#1B432C]">NO₃⁻</button>
+                                </div>
+                            </div>
+                            <p id="modal-nform-text" class="text-xs sm:text-sm text-[#1B432C] leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Нижня панель навігації модалки -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-3.5 border-t border-slate-200 bg-[#F7F5F0]/70">
+                <button id="modal-prev-btn" type="button" class="font-heading px-4 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-[#36a05e] text-xs sm:text-sm font-bold text-[#1B432C] transition-all cursor-pointer">
+                    ← Попередній
+                </button>
+                <div class="flex flex-col items-center text-center gap-0.5">
+                    <span id="modal-counter" class="font-heading text-xs font-bold text-slate-500">1 / 12</span>
+                    <a
+                        href="https://lsp-nutrient-interactions.singingchestnut128.chatgpt.site/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-[11px] font-bold text-[#2E6F40] hover:underline"
+                    >
+                        Взаємодії елементів ↗
+                    </a>
+                </div>
+                <button id="modal-next-btn" type="button" class="font-heading px-4 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-[#36a05e] text-xs sm:text-sm font-bold text-[#1B432C] transition-all cursor-pointer">
+                    Наступний →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Кольорова система 3D-кульок для всіх 12 елементів (у стилі атласу кукурудзи)
+            const spherePalette = {
+                N:  { light: '#c4b5fd', mid: '#8B5CF6', dark: '#5B21B6', shadow: 'rgba(139, 92, 246, 0.34)' },
+                P:  { light: '#ddd6fe', mid: '#A78BFA', dark: '#6D28D9', shadow: 'rgba(109, 40, 217, 0.28)' },
+                K:  { light: '#fdba74', mid: '#D97736', dark: '#9A3412', shadow: 'rgba(217, 119, 54, 0.34)' },
+                Mg: { light: '#93c5fd', mid: '#3B82F6', dark: '#1D4ED8', shadow: 'rgba(59, 130, 246, 0.34)' },
+                S:  { light: '#fef08a', mid: '#EAB308', dark: '#A16207', shadow: 'rgba(234, 179, 8, 0.34)' },
+                Ca: { light: '#86efac', mid: '#22C55E', dark: '#15803D', shadow: 'rgba(34, 197, 94, 0.34)' },
+                B:  { light: '#5eead4', mid: '#14B8A6', dark: '#0F766E', shadow: 'rgba(20, 184, 166, 0.34)' },
+                Fe: { light: '#cbd5e1', mid: '#64748B', dark: '#334155', shadow: 'rgba(100, 116, 139, 0.34)' },
+                Mn: { light: '#f9a8d4', mid: '#EC4899', dark: '#9D174D', shadow: 'rgba(236, 72, 153, 0.34)' },
+                Zn: { light: '#a5b4fc', mid: '#6366F1', dark: '#3730A3', shadow: 'rgba(99, 102, 241, 0.34)' },
+                Cu: { light: '#fcd34d', mid: '#B45309', dark: '#78350F', shadow: 'rgba(180, 83, 9, 0.34)' },
+                Mo: { light: '#d9f99d', mid: '#84CC16', dark: '#3F6212', shadow: 'rgba(132, 204, 22, 0.34)' }
+            };
+
+            function getSphereStyleVars(symbol) {
+                const p = spherePalette[symbol] || spherePalette.N;
+                return `--c-light: ${p.light}; --c-mid: ${p.mid}; --c-dark: ${p.dark}; --c-shadow: ${p.shadow};`;
+            }
+
+            // Повна база даних 12 елементів дефіциту для соняшнику (з усіма узгодженими агрономічними правками)
+            const elementsData = [
+                {
+                    symbol: 'N',
+                    name: 'Азот',
+                    tier: 'lower',
+                    tierLabel: 'Зрілі / нижні листки',
+                    verify: false,
+                    rare: false,
+                    shortSymptom: 'Рівномірне блідо-жовте знебарвлення від кінчика та країв до основи старого листка.',
+                    fullSymptoms: 'Проявляється передусім на нижніх, старіших листках. Спостерігається загальний хлороз без чіткої контрастної сітки жилок; за сильного дефіциту пластинка повністю жовтіє та поступово підсихає.',
+                    confusedWith: [
+                        { symbol: 'S', text: 'S (сірка) — у сірки хлороз з’являється на молодих верхніх листках, а не на нижніх.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 6.0, optMax: 7.5,
+                        note: 'На сильнокислих ґрунтах (<5.5) знижується активність нітрифікації та засвоєння азоту.'
+                    },
+                    synergy: [
+                        { symbol: 'S', text: 'S — спільний синтез білків і амінокислот.' },
+                        { symbol: 'Mg', text: 'Mg — основа хлорофілу й фотосинтезу.' },
+                        { symbol: 'Mo', text: 'Mo — необхідний для роботи нітратредуктази.' },
+                        { symbol: 'P', text: 'P — збалансоване стартове живлення.' }
+                    ],
+                    antagonism: [
+                        { symbol: 'K', text: 'K — надлишок NH₄⁺ конкурує з K⁺ і пригнічує поглинання калію.' },
+                        { symbol: 'Ca', text: 'Ca — конкуренція катіонів за високих доз NH₄⁺.' },
+                        { symbol: 'Mg', text: 'Mg — зниження засвоєння магнію в кислій ризосфері.' }
+                    ],
+                    nitrogenForms: {
+                        nh4: 'NH₄⁺ підкислює ризосферу (виділення H⁺), покращує доступність P, Fe, Mn, Zn, але конкурує з поглинанням Ca²⁺, Mg²⁺ і K⁺.',
+                        no3: 'NO₃⁻ підлужує прикореневу зону, підсилює засвоєння катіонів (Ca²⁺, Mg²⁺, K⁺), але легко промивається в глибокі шари.'
+                    }
+                },
+                {
+                    symbol: 'P',
+                    name: 'Фосфор',
+                    tier: 'lower',
+                    tierLabel: 'Зрілі / нижні листки',
+                    verify: false,
+                    rare: false,
+                    shortSymptom: 'Темний оливково-зелений колір із пурпуровим або антоціановим відтінком по краях старого листя.',
+                    fullSymptoms: 'Спостерігається на нижніх листках, особливо за прохолодної погоди навесні. Листкова пластинка темнішає, набуває бронзово-пурпурового відтінку, ріст рослини помітно затримується.',
+                    confusedWith: [
+                        { symbol: null, text: 'Низькі температури ґрунту або механічне пошкодження кореневої системи.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 6.0, optMax: 7.0,
+                        note: 'За pH < 5.5 зв’язується з Al/Fe; за pH > 7.5 випадає в осад із кальцієм (Ca).'
+                    },
+                    synergy: [
+                        { symbol: 'N', text: 'N — помірні норми азоту підсилюють засвоєння фосфатів коренем.' },
+                        { symbol: 'Mg', text: 'Mg — підтримує роботу ферментів та енергетичний обмін (АТФ) разом із P.' },
+                        { symbol: 'Mo', text: 'Mo — покращує фосфорний обмін.' }
+                    ],
+                    antagonism: [
+                        { symbol: 'Zn', text: 'Zn — класичний фосфорно-цинковий антагонізм.' },
+                        { symbol: 'Fe', text: 'Fe — надлишок P знижує доступність заліза.' },
+                        { symbol: 'Cu', text: 'Cu — високі дози P блокують поглинання міді.' }
+                    ],
+                    nitrogenForms: {
+                        nh4: 'NH₄⁺ локально знижує pH біля кореня й суттєво підвищує доступність фосфатів (P) із ґрунту.',
+                        no3: 'NO₃⁻ може підвищувати pH ризосфери, що на карбонатних ґрунтах знижує розчинність фосфору.'
+                    }
+                },
+                {
+                    symbol: 'K',
+                    name: 'Калій',
+                    tier: 'lower',
+                    tierLabel: 'Зрілі / нижні листки',
+                    verify: false,
+                    rare: false,
+                    shortSymptom: 'Суцільний крайовий некроз (опік) із жовтою облямівкою на нижніх зрілих листках.',
+                    fullSymptoms: 'Симптоми починаються з кінчика та країв нижніх листків у вигляді жовтуватої облямівки, яка швидко переходить у темно-бурий суцільний крайовий некроз. Центр листка певний час лишається зеленим.',
+                    confusedWith: [
+                        { symbol: 'Mg', text: 'Mg (магній) — при дефіциті Mg переважає міжжилковий хлороз, а не суцільний крайовий опік.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 6.0, optMax: 7.5,
+                        note: 'На кислих легких ґрунтах калій легко вимивається з кореневого шару.'
+                    },
+                    synergy: [
+                        { symbol: 'N', text: 'N — збалансоване живлення N підтримує синтез білків і тургор у парі з K.' },
+                        { symbol: 'Mn', text: 'Mn — доповнює K у ферментативних реакціях вуглеводного обміну.' },
+                        { symbol: 'B', text: 'B — спільний транспорт асимілятів.' }
+                    ],
+                    antagonism: [
+                        { symbol: 'Mg', text: 'Mg — сильна катіонна конкуренція K ↔ Mg.' },
+                        { symbol: 'Ca', text: 'Ca — надлишок K обмежує надходження кальцію.' }
+                    ],
+                    nitrogenForms: {
+                        nh4: 'Висока концентрація NH₄⁺ прямо конкурує з K⁺ за транспортні канали в корені та може посилювати калійне голодування.',
+                        no3: 'NO₃⁻ сприяє кращому поглинанню та транспорту K⁺ як основного супроводжуючого катіона.'
+                    }
+                },
+                {
+                    symbol: 'Mg',
+                    name: 'Магній',
+                    tier: 'lower',
+                    tierLabel: 'Зрілі / нижні листки',
+                    verify: false,
+                    rare: false,
+                    shortSymptom: 'Міжжилковий хлороз на старому листі; жилки залишаються зеленими, можливе підсихання країв.',
+                    fullSymptoms: 'Проявляється на зрілих нижніх листках у вигляді пожовтіння тканини між жилками, тоді як самі жилки утворюють чітку зелену сітку. За тривалої нестачі виникають некротичні плями.',
+                    confusedWith: [
+                        { symbol: 'K', text: 'K (калій) — за крайовим підсиханням, але при K некроз суцільний.' },
+                        { symbol: 'Fe', text: 'Fe/Mn — схожа сітка жилок, але вони проявляються на молодих листках.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 6.0, optMax: 7.5,
+                        note: 'На кислих ґрунтах (<5.5) магній витісняється іонами H⁺ та Al³⁺.'
+                    },
+                    synergy: [
+                        { symbol: 'P', text: 'P — підтримує ферментативні реакції та енергетичний обмін (АТФ) разом із P.' },
+                        { symbol: 'N', text: 'N — підтримує рівень хлорофілу.' }
+                    ],
+                    antagonism: [
+                        { symbol: 'K', text: 'K — надлишок калію блокує Mg²⁺.' },
+                        { symbol: 'Ca', text: 'Ca — конкуренція на карбонатних ґрунтах.' }
+                    ],
+                    nitrogenForms: {
+                        nh4: 'NH₄⁺ сильно пригнічує поглинання Mg²⁺ кореневою системою, особливо на кислих ґрунтах.',
+                        no3: 'NO₃⁻ підтримує активне надходження Mg²⁺ у рослину.'
+                    }
+                },
+                {
+                    symbol: 'S',
+                    name: 'Сірка',
+                    tier: 'upper',
+                    tierLabel: 'Молоді / верхні листки',
+                    verify: false,
+                    rare: false,
+                    shortSymptom: 'Рівномірне світло-зелене або жовтувате посвітління молодих листків без крайового некрозу.',
+                    fullSymptoms: 'Оскільки сірка малорухлива в рослині, симптоми виникають на верхніх молодих листках. Пластинка рівномірно жовтіє разом із жилками або зі слабо вираженим контрастом жилок.',
+                    confusedWith: [
+                        { symbol: 'N', text: 'N (азот) — але при дефіциті азоту першими жовтіють нижні старі листки.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 6.0, optMax: 7.5,
+                        note: 'На піщаних ґрунтах із низьким вмістом гумусу сульфати легко вимиваються.'
+                    },
+                    synergy: [
+                        { symbol: 'N', text: 'N — ключовий партнер для синтезу білків.' },
+                        { symbol: 'Ca', text: 'Ca/S — супутня взаємодія в живленні (гіпс CaSO₄ доречний передусім для меліорації солонцюватих ґрунтів, а не як універсальне правило для карбонатних).' },
+                        { symbol: 'K', text: 'K — покращує баланс катіонів і аніонів.' }
+                    ],
+                    antagonism: [
+                        { symbol: 'Mo', text: 'Mo — високі дози сульфатів конкурують із молібдатами.' }
+                    ],
+                    nitrogenForms: null
+                },
+                {
+                    symbol: 'Ca',
+                    name: 'Кальцій',
+                    tier: 'upper',
+                    tierLabel: 'Точка росту / молоді листки',
+                    verify: false,
+                    rare: false,
+                    shortSymptom: 'Зморщування, хвилястість і деформація молодих листків із дрібним підсиханням країв.',
+                    fullSymptoms: 'Уражає наймолодші листки та точку росту. Через порушення поділу клітин листкова пластинка стає зморшкуватою, краї скручуються або підсихають, ріст верхівки уповільнюється.',
+                    confusedWith: [
+                        { symbol: 'B', text: 'B (бор) — теж уражає точку росту, але при дефіциті B характерні ламкість/корковість тканин і деформації кошика/стебла.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 6.5, optMax: 7.5,
+                        note: 'Дефіцит типовий для кислих ґрунтів (<5.5) або за надмірного внесення K⁺/NH₄⁺.'
+                    },
+                    synergy: [
+                        { symbol: 'B', text: 'B — зміцнення клітинних стінок точки росту.' },
+                        { symbol: 'S', text: 'Ca/S — супутня взаємодія (гіпс CaSO₄ доречний передусім для меліорації солонцюватих ґрунтів, а ключова роль Ca в ґрунті — катіонні містки у формуванні агрегатів/ГГК і клітинні стінки).' }
+                    ],
+                    antagonism: [
+                        { symbol: 'K', text: 'K — конкуренція K ↔ Ca за поглинання коренем.' },
+                        { symbol: 'Mg', text: 'Mg — дисбаланс катіонів у ґрунтовому розчині.' }
+                    ],
+                    nitrogenForms: {
+                        nh4: 'NH₄⁺ прямо конкурує з Ca²⁺ у ризосфері й погіршує транспорт кальцію до точки росту.',
+                        no3: 'NO₃⁻ стимулює активне поглинання Ca²⁺ та сприяє його надходженню в молоді тканини.'
+                    }
+                },
+                {
+                    symbol: 'B',
+                    name: 'Бор',
+                    tier: 'upper',
+                    tierLabel: 'Точка росту / молоді листки',
+                    verify: false,
+                    rare: false,
+                    shortSymptom: 'Тверде шкірясте листя, темно-коричневий некроз, коркові ламкі стебла та деформація верхівки.',
+                    fullSymptoms: 'Листя стає твердим і шкірястим, розвивається темно-коричневий некроз. Стебла набувають коркової структури й стають ламкими, кошик деформується, а зав’язування насіння проходить нерівномірно.',
+                    confusedWith: [
+                        { symbol: 'Ca', text: 'Ca (кальцій) — за деформацією молодих листків; перевіряйте ламкість черешків і стебел.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 5.5, optMax: 7.0,
+                        note: 'За pH > 7.2 (карбонатні ґрунти) доступність бору різко знижується, особливо під час посухи.'
+                    },
+                    synergy: [
+                        { symbol: 'Ca', text: 'Ca — синергізм у формуванні клітинних стінок.' },
+                        { symbol: 'K', text: 'K — узгоджується з K у транспорті асимілятів/цукрів (B — через утворення боратних комплексів, K — через флоемний транспорт).' },
+                        { symbol: 'P', text: 'P — сприяє цвітінню та заплідненню.' }
+                    ],
+                    antagonism: [
+                        { symbol: 'Ca', text: 'Надлишок Ca на лужних ґрунтах блокує бор.' },
+                        { symbol: 'N', text: 'Надлишок N може загострювати нестачу B.' }
+                    ],
+                    nitrogenForms: {
+                        nh4: 'Підкислення від NH₄⁺ на слаболужних ґрунтах може дещо підвищувати доступність бору в ризосфері.',
+                        no3: 'NO₃⁻ сприяє балансу Ca/B, але на карбонатних ґрунтах потребує контролю забезпеченості бором.'
+                    }
+                },
+                {
+                    symbol: 'Fe',
+                    name: 'Залізо',
+                    tier: 'upper',
+                    tierLabel: 'Молоді / верхні листки',
+                    verify: true,
+                    rare: true,
+                    shortSymptom: 'Яскравий міжжилковий хлороз на молодих листках: жовта пластинка та чіткі зелені жилки.',
+                    fullSymptoms: 'Проявляється на наймолодших листках верхнього ярусу. Тканина між жилками стає яскраво-жовтою або майже лимонною, а дрібні жилки лишаються чітко зеленими. У полі на соняшнику трапляється рідко.',
+                    confusedWith: [
+                        { symbol: 'Mn', text: 'Mn (марганець) — але при Mn хлороз частіше супроводжується дрібними некротичними цяточками.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 5.0, optMax: 6.5,
+                        note: 'Високий ризик блокування на лужних/карбонатних ґрунтах (pH > 7.2) та за перезволоження.'
+                    },
+                    synergy: [
+                        { symbol: 'S', text: 'S — підтримує утворення залізо-сірчаних білків.' }
+                    ],
+                    antagonism: [
+                        { symbol: 'P', text: 'P — надлишок фосфору утворює важкорозчинні фосфати й знижує доступність Fe у ґрунті та тканинах.' },
+                        { symbol: 'Zn', text: 'Zn — конкуренція в поглинанні.' },
+                        { symbol: 'Mn', text: 'Mn — високий рівень марганцю може блокувати Fe.' }
+                    ],
+                    nitrogenForms: null
+                },
+                {
+                    symbol: 'Mn',
+                    name: 'Марганець',
+                    tier: 'upper',
+                    tierLabel: 'Молоді / верхні листки',
+                    verify: true,
+                    rare: false,
+                    shortSymptom: 'Дрібні хлоротичні плями на молодому листі, які некротизуються й оточені хлоротичними ділянками.',
+                    fullSymptoms: 'На молодому листі рослин із дефіцитом Mn розвиваються дрібні хлоротичні плями, які згодом некротизуються та оточені хлоротичними ділянками. Високий pH зменшує доступний для рослин Mn у ґрунтах.',
+                    confusedWith: [
+                        { symbol: 'Fe', text: 'Fe (залізо) — при Fe немає характерних дрібних некротичних плям.' },
+                        { symbol: 'Mg', text: 'Mg (магній) — проявляється на нижніх старих листках.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 5.0, optMax: 6.5,
+                        note: 'Високий pH (> 7.0) різко зменшує доступний для рослин Mn у ґрунтах.'
+                    },
+                    synergy: [
+                        { symbol: 'K', text: 'K — доповнює Mn у фотосинтетичному обміні (K — водний баланс і транспорт, Mn — фотоліз води).' }
+                    ],
+                    antagonism: [
+                        { symbol: 'Fe', text: 'Fe — взаємна конкуренція двовалентних іонів.' },
+                        { symbol: 'Ca', text: 'Ca — високий рівень кальцію та pH знижує доступність Mn.' },
+                        { symbol: 'Mg', text: 'Mg — надлишок магнію може конкурувати з Mn.' }
+                    ],
+                    nitrogenForms: null
+                },
+                {
+                    symbol: 'Zn',
+                    name: 'Цинк',
+                    tier: 'upper',
+                    tierLabel: 'Молоді / верхні листки',
+                    verify: true,
+                    rare: false,
+                    shortSymptom: 'Зменшена ширина верхніх листків, хвилястий край, бронзування та коричневі некротичні ділянки.',
+                    fullSymptoms: 'Вкорочення міжвузлів, дрібнолистість і звуження пластинки верхніх листків, хвилястий край та міжжилковий хлороз із переходом у бронзово-коричневі некротичні ділянки. Потребує верифікації в полі.',
+                    confusedWith: [
+                        { symbol: null, text: 'Фізіологічний стрес від посухи або гербіцидна післядія.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 5.5, optMax: 7.0,
+                        note: 'Блокується на лужних/карбонатних ґрунтах (pH > 7.2) та за холодного вологого весняного ґрунту.'
+                    },
+                    synergy: [
+                        { symbol: 'N', text: 'N — спільна участь у синтезі ауксинів.' },
+                        { symbol: 'K', text: 'K — доповнює водний/осмотичний баланс у парі з Zn.' }
+                    ],
+                    antagonism: [
+                        { symbol: 'P', text: 'P — сильний фосфорно-цинковий антагонізм (P ↔ Zn).' },
+                        { symbol: 'Fe', text: 'Fe — конкуренція за транспортні системи.' },
+                        { symbol: 'Cu', text: 'Cu — взаємне пригнічення за надлишку.' }
+                    ],
+                    nitrogenForms: null
+                },
+                {
+                    symbol: 'Cu',
+                    name: 'Мідь',
+                    tier: 'upper',
+                    tierLabel: 'Молоді / верхні листки',
+                    verify: true,
+                    rare: true,
+                    shortSymptom: 'Зморшкуватість, потовщення та сірувато-зелений відтінок молодих листків із підкручуванням країв і втратою тургору.',
+                    fullSymptoms: 'На молодих листках, що розгортаються, спостерігається зморшкуватість, потовщення та сірувато-зелений відтінок із підкручуванням країв і втратою тургору; старі листки залишаються темно-зеленими та чашоподібними. У полі на соняшнику трапляється дуже рідко — потребує підтвердження аналізом.',
+                    confusedWith: [
+                        { symbol: 'Zn', text: 'Zn (цинк) — на початковій стадії або при повітряній посусі.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 5.0, optMax: 6.8,
+                        note: 'Міцно зв’язується органічною речовиною (торфовища) та карбонатами за високого pH.'
+                    },
+                    synergy: [
+                        { symbol: 'N', text: 'N — збалансоване живлення підтримує білковий обмін і лігніфікацію, але надлишок N посилює дефіцит Cu.' },
+                        { symbol: 'K', text: 'K — підвищує стійкість до вилягання.' }
+                    ],
+                    antagonism: [
+                        { symbol: 'N', text: 'N — високі норми азоту індукують/підсилюють дефіцит Cu.' },
+                        { symbol: 'P', text: 'P — високі норми фосфору блокують мідь.' },
+                        { symbol: 'Zn', text: 'Zn — конкуренція в зоні кореня.' },
+                        { symbol: 'Mo', text: 'Mo — взаємний антагонізм у надлишку.' }
+                    ],
+                    nitrogenForms: null
+                },
+                {
+                    symbol: 'Mo',
+                    name: 'Молібден',
+                    tier: 'seedling',
+                    tierLabel: 'Стадія розсади / вся рослина',
+                    verify: true,
+                    rare: false,
+                    shortSymptom: 'Блідий загальний хлороз розсади, листя чашоподібно загнуте вгору та сильний міжжилковий хлороз.',
+                    fullSymptoms: 'Блідий загальний хлороз розсади, листя чашоподібно загнуте вгору та сильний міжжилковий хлороз (функціональний збій азотного обміну через нітратредуктазу). На відміну від більшості інших мікроелементів, доступність молібдену падає саме на кислих ґрунтах.',
+                    confusedWith: [
+                        { symbol: 'N', text: 'N (азот) — але при дефіциті Mo характерне чашоподібне загинання країв листка вгору.' }
+                    ],
+                    phRange: {
+                        min: 4.0, max: 8.5, optMin: 6.5, optMax: 8.0,
+                        note: 'На відміну від Zn/Fe/Mn/B, молібден блокується саме на кислих ґрунтах (pH < 5.5).'
+                    },
+                    synergy: [
+                        { symbol: 'N', text: 'N — Mo необхідний для роботи нітратредуктази й засвоєння нітратів.' },
+                        { symbol: 'P', text: 'P — помірний рівень фосфатів підтримує поглинання молібдатів.' }
+                    ],
+                    antagonism: [
+                        { symbol: 'S', text: 'S — високі дози сульфатів конкурують із Mo.' },
+                        { symbol: 'Cu', text: 'Cu — взаємне пригнічення за високих концентрацій.' }
+                    ],
+                    nitrogenForms: null
+                }
+            ];
+
+            // Кеш локально завантажених зображень (DataURL)
+            const localImages = {};
+
+            // Стан застосунку
+            let activeFilter = 'all';
+            let searchQuery = '';
+            let currentModalIndex = 0;
+            let currentVisibleList = [...elementsData];
+            let pendingUploadSymbol = null;
+
+            // Посилання на DOM
+            const gridEl = document.getElementById('elements-grid');
+            const emptyStateEl = document.getElementById('empty-state');
+            const searchInput = document.getElementById('search-input');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const resetFiltersBtn = document.getElementById('reset-filters-btn');
+            const hiddenFileInput = document.getElementById('hidden-file-input');
+
+            // Елементи модального вікна
+            const modalEl = document.getElementById('element-modal');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalSphere = document.getElementById('modal-sphere');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBadges = document.getElementById('modal-badges');
+            const modalImageContainer = document.getElementById('modal-image-container');
+            const modalUploadBtn = document.getElementById('modal-upload-btn');
+            const modalDescription = document.getElementById('modal-description');
+            const modalConfuse = document.getElementById('modal-confuse');
+            const modalPhLabel = document.getElementById('modal-ph-label');
+            const modalPhBar = document.getElementById('modal-ph-bar');
+            const modalPhRisk = document.getElementById('modal-ph-risk');
+            const modalSynergy = document.getElementById('modal-synergy');
+            const modalAntagonism = document.getElementById('modal-antagonism');
+            const modalNformBox = document.getElementById('modal-nform-box');
+            const nformNh4Btn = document.getElementById('nform-nh4-btn');
+            const nformNo3Btn = document.getElementById('nform-no3-btn');
+            const modalNformText = document.getElementById('modal-nform-text');
+            const modalPrevBtn = document.getElementById('modal-prev-btn');
+            const modalNextBtn = document.getElementById('modal-next-btn');
+            const modalCounter = document.getElementById('modal-counter');
+
+            function getImageSrc(symbol) {
+                return localImages[symbol] || `images/${symbol}.jpeg`;
+            }
+
+            function renderMiniSphere(symbol) {
+                if (!symbol || !spherePalette[symbol]) return '';
+                return `<span class="mini-sphere mr-1.5 align-middle" style="${getSphereStyleVars(symbol)}" title="${symbol}"></span>`;
+            }
+
+            // Фільтрація та пошук
+            function getFilteredElements() {
+                const q = searchQuery.trim().toLowerCase();
+                return elementsData.filter((el) => {
+                    let matchesFilter = true;
+                    if (activeFilter === 'lower') matchesFilter = el.tier === 'lower';
+                    else if (activeFilter === 'upper') matchesFilter = el.tier === 'upper';
+                    else if (activeFilter === 'seedling') matchesFilter = el.tier === 'seedling';
+                    else if (activeFilter === 'verify') matchesFilter = el.verify === true;
+
+                    if (!matchesFilter) return false;
+                    if (!q) return true;
+
+                    const haystack = [
+                        el.symbol,
+                        el.name,
+                        el.tierLabel,
+                        el.shortSymptom,
+                        el.fullSymptoms,
+                        el.phRange.note,
+                        el.confusedWith.map((c) => c.text).join(' '),
+                        el.synergy.map((s) => s.text).join(' '),
+                        el.antagonism.map((a) => a.text).join(' ')
+                    ].join(' ').toLowerCase();
+
+                    return haystack.includes(q);
+                });
+            }
+
+            // Рендер сітки карток
+            function renderGrid() {
+                currentVisibleList = getFilteredElements();
+                gridEl.innerHTML = '';
+
+                if (currentVisibleList.length === 0) {
+                    gridEl.classList.add('hidden');
+                    emptyStateEl.classList.remove('hidden');
+                    return;
+                }
+
+                gridEl.classList.remove('hidden');
+                emptyStateEl.classList.add('hidden');
+
+                currentVisibleList.forEach((el, idx) => {
+                    const card = document.createElement('article');
+                    card.className = 'element-card group bg-white rounded-2xl border border-slate-200 hover:border-[#36a05e] shadow-xs hover:shadow-lg transition-all duration-200 overflow-hidden flex flex-col cursor-pointer';
+                    card.setAttribute('tabindex', '0');
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('aria-label', `Відкрити картку ${el.name} (${el.symbol})`);
+
+                    const rareBadge = el.rare
+                        ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">Рідко в полі</span>'
+                        : '';
+                    const verifyBadge = el.verify
+                        ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-900 border border-amber-300">Верифікація в полі</span>'
+                        : '';
+
+                    const synDots = el.synergy
+                        .map((s) => `${renderMiniSphere(s.symbol)}<span class="font-bold">${s.symbol}</span>`)
+                        .join('<span class="text-slate-300 mx-1">·</span>');
+
+                    const antDots = el.antagonism
+                        .map((a) => `${renderMiniSphere(a.symbol)}<span class="font-bold">${a.symbol}</span>`)
+                        .join('<span class="text-slate-300 mx-1">·</span>');
+
+                    const confText = el.confusedWith
+                        .map((c) => `${renderMiniSphere(c.symbol)}${c.text}`)
+                        .join(' ');
+
+                    card.innerHTML = `
+                        <!-- Біла зона #FFFFFF під макрофото -->
+                        <div class="relative w-full aspect-[4/3] bg-white border-b border-slate-100 flex items-center justify-center p-3 overflow-hidden">
+                            <img
+                                src="${getImageSrc(el.symbol)}"
+                                alt="${el.name} (${el.symbol}) — дефіцит на листку соняшнику"
+                                class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                                loading="lazy"
+                            >
+                            <div class="img-fallback hidden absolute inset-3 rounded-xl border-2 border-dashed border-slate-200 bg-[#F7F5F0]/60 flex flex-col items-center justify-center text-center p-3 gap-2">
+                                <span class="text-xs font-bold text-slate-500">Очікує фото: images/${el.symbol}.jpeg</span>
+                                <button type="button" data-upload-symbol="${el.symbol}" class="upload-trigger font-heading px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 text-[#1B432C] border border-[#2E6F40]/30 text-[11px] font-bold shadow-xs cursor-pointer transition-colors">
+                                    Завантажити фото
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Вміст картки -->
+                        <div class="p-4 flex-1 flex flex-col gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="element-sphere w-11 h-11 text-sm shrink-0" style="${getSphereStyleVars(el.symbol)}">${el.symbol}</span>
+                                <div class="min-w-0">
+                                    <h2 class="font-heading text-base font-extrabold text-[#1B432C] leading-tight truncate">${el.name}</h2>
+                                    <span class="text-[11px] font-bold text-[#2E6F40] block mt-0.5">${el.tierLabel}</span>
+                                </div>
+                            </div>
+
+                            ${(rareBadge || verifyBadge) ? `<div class="flex flex-wrap gap-1.5">${rareBadge}${verifyBadge}</div>` : ''}
+
+                            <p class="text-xs sm:text-sm text-slate-700 leading-snug line-clamp-3">${el.shortSymptom}</p>
+
+                            <!-- Компактні агрономічні блоки з міні-сферами -->
+                            <div class="mt-auto pt-3 border-t border-slate-100 space-y-1.5 text-[11px] leading-snug">
+                                <div class="flex items-center justify-between gap-2 bg-[#F7F5F0] rounded-lg px-2.5 py-1.5">
+                                    <span class="font-heading font-bold text-[#1B432C]">pH оптимум</span>
+                                    <span class="font-bold text-[#2E6F40]">${el.phRange.optMin.toFixed(1)}–${el.phRange.optMax.toFixed(1)}</span>
+                                </div>
+                                <div class="bg-emerald-50/70 rounded-lg px-2.5 py-1.5 text-emerald-950 flex flex-wrap items-center">
+                                    <span class="font-heading font-bold text-emerald-800 mr-1.5">+</span>${synDots}
+                                </div>
+                                <div class="bg-rose-50/70 rounded-lg px-2.5 py-1.5 text-rose-950 flex flex-wrap items-center">
+                                    <span class="font-heading font-bold text-rose-800 mr-1.5">−</span>${antDots}
+                                </div>
+                                <div class="bg-amber-50/70 rounded-lg px-2.5 py-1.5 text-amber-950 line-clamp-2">
+                                    <span class="font-heading font-bold text-amber-900 mr-1">З чим плутають:</span>${confText}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    // Обробка відсутності фото
+                    const imgEl = card.querySelector('img');
+                    const fallbackEl = card.querySelector('.img-fallback');
+                    imgEl.addEventListener('error', () => {
+                        imgEl.classList.add('hidden');
+                        fallbackEl.classList.remove('hidden');
+                    });
+
+                    // Кнопка локального завантаження
+                    const uploadBtn = card.querySelector('.upload-trigger');
+                    if (uploadBtn) {
+                        uploadBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            pendingUploadSymbol = el.symbol;
+                            hiddenFileInput.click();
+                        });
+                    }
+
+                    // Відкриття модалки
+                    card.addEventListener('click', () => openModal(idx));
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openModal(idx);
+                        }
+                    });
+
+                    gridEl.appendChild(card);
+                });
+            }
+
+            // Оновлення вмісту модального вікна
+            function populateModal(index) {
+                const el = currentVisibleList[index];
+                if (!el) return;
+
+                modalSphere.textContent = el.symbol;
+                modalSphere.setAttribute('style', getSphereStyleVars(el.symbol));
+                modalTitle.textContent = `${el.name} (${el.symbol})`;
+
+                // Бейджі в шапці модалки
+                modalBadges.innerHTML = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-[#1B432C]">${el.tierLabel}</span>`;
+                if (el.rare) {
+                    modalBadges.innerHTML += '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">Рідко в полі</span>';
+                }
+                if (el.verify) {
+                    modalBadges.innerHTML += '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-300">Верифікація в полі</span>';
+                }
+
+                // Фото або чиста рамка очікування
+                modalImageContainer.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = getImageSrc(el.symbol);
+                img.alt = `${el.name} (${el.symbol})`;
+                img.className = 'w-full h-full object-contain';
+
+                const fallback = document.createElement('div');
+                fallback.className = 'hidden w-full h-full rounded-xl border-2 border-dashed border-slate-200 bg-[#F7F5F0]/70 flex flex-col items-center justify-center text-center p-4 gap-2';
+                fallback.innerHTML = `<span class="font-heading text-sm font-bold text-slate-500">Очікує фото: images/${el.symbol}.jpeg</span><span class="text-xs text-slate-400">Скористайтеся кнопкою нижче для локального перегляду</span>`;
+
+                img.addEventListener('error', () => {
+                    img.classList.add('hidden');
+                    fallback.classList.remove('hidden');
+                });
+
+                modalImageContainer.appendChild(img);
+                modalImageContainer.appendChild(fallback);
+
+                // Опис та «З чим плутають»
+                modalDescription.textContent = el.fullSymptoms;
+                modalConfuse.innerHTML = el.confusedWith
+                    .map((c) => `<div class="flex items-start gap-1.5"><span class="mt-1">${renderMiniSphere(c.symbol)}</span><span>${c.text}</span></div>`)
+                    .join('');
+
+                // Розрахунок шкали pH 4.0–8.5
+                const totalSpan = el.phRange.max - el.phRange.min;
+                const leftPct = Math.max(0, ((el.phRange.optMin - el.phRange.min) / totalSpan) * 100);
+                const widthPct = Math.min(100 - leftPct, ((el.phRange.optMax - el.phRange.optMin) / totalSpan) * 100);
+                modalPhLabel.textContent = `pH ${el.phRange.optMin.toFixed(1)}–${el.phRange.optMax.toFixed(1)}`;
+                modalPhBar.style.left = `${leftPct}%`;
+                modalPhBar.style.width = `${widthPct}%`;
+                modalPhRisk.textContent = el.phRange.note;
+
+                // Синергізм / Антагонізм із міні-сферами
+                modalSynergy.innerHTML = el.synergy
+                    .map((s) => `<li class="flex items-start gap-1.5"><span class="mt-1">${renderMiniSphere(s.symbol)}</span><span>${s.text}</span></li>`)
+                    .join('');
+
+                modalAntagonism.innerHTML = el.antagonism
+                    .map((a) => `<li class="flex items-start gap-1.5"><span class="mt-1">${renderMiniSphere(a.symbol)}</span><span>${a.text}</span></li>`)
+                    .join('');
+
+                // Перемикач форми азоту (NH₄⁺ vs NO₃⁻)
+                if (el.nitrogenForms) {
+                    modalNformBox.classList.remove('hidden');
+                    setNitrogenForm(el, 'nh4');
+                    nformNh4Btn.onclick = () => setNitrogenForm(el, 'nh4');
+                    nformNo3Btn.onclick = () => setNitrogenForm(el, 'no3');
+                } else {
+                    modalNformBox.classList.add('hidden');
+                    modalNformText.textContent = '';
+                }
+
+                // Лічильник
+                modalCounter.textContent = `${index + 1} / ${currentVisibleList.length}`;
+            }
+
+            function setNitrogenForm(el, mode) {
+                if (!el.nitrogenForms) return;
+                if (mode === 'nh4') {
+                    nformNh4Btn.className = 'font-heading px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer bg-[#1B432C] text-white';
+                    nformNo3Btn.className = 'font-heading px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-slate-600 hover:text-[#1B432C]';
+                    modalNformText.textContent = el.nitrogenForms.nh4;
+                } else {
+                    nformNo3Btn.className = 'font-heading px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer bg-[#1B432C] text-white';
+                    nformNh4Btn.className = 'font-heading px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer text-slate-600 hover:text-[#1B432C]';
+                    modalNformText.textContent = el.nitrogenForms.no3;
+                }
+            }
+
+            function openModal(index) {
+                currentModalIndex = index;
+                populateModal(currentModalIndex);
+                modalEl.classList.remove('hidden');
+                modalEl.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modalEl.classList.add('hidden');
+                modalEl.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            function navigateModal(step) {
+                if (currentVisibleList.length === 0) return;
+                currentModalIndex = (currentModalIndex + step + currentVisibleList.length) % currentVisibleList.length;
+                populateModal(currentModalIndex);
+            }
+
+            // Події фільтрів
+            filterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeFilter = btn.dataset.filter;
+                    filterBtns.forEach((b) => {
+                        const isVerify = b.dataset.filter === 'verify';
+                        if (b === btn) {
+                            b.className = isVerify
+                                ? 'filter-btn font-heading px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border-2 border-amber-600 bg-amber-600 text-white shadow-sm'
+                                : 'filter-btn font-heading px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border-2 border-[#1B432C] bg-[#1B432C] text-white shadow-sm';
+                        } else {
+                            b.className = isVerify
+                                ? 'filter-btn font-heading px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border-2 border-amber-300 bg-amber-50 text-amber-900 hover:border-amber-500 hover:bg-amber-100'
+                                : 'filter-btn font-heading px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border-2 border-slate-200 bg-[#F7F5F0] text-[#1B432C] hover:border-[#36a05e] hover:bg-emerald-50';
+                        }
+                    });
+                    renderGrid();
+                });
+            });
+
+            // Подія пошуку
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderGrid();
+            });
+
+            // Скидання фільтрів
+            resetFiltersBtn.addEventListener('click', () => {
+                searchQuery = '';
+                searchInput.value = '';
+                const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+                if (allBtn) allBtn.click();
+            });
+
+            // Локальне завантаження фото через FileReader
+            modalUploadBtn.addEventListener('click', () => {
+                const currentEl = currentVisibleList[currentModalIndex];
+                if (!currentEl) return;
+                pendingUploadSymbol = currentEl.symbol;
+                hiddenFileInput.click();
+            });
+
+            hiddenFileInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file || !pendingUploadSymbol) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    localImages[pendingUploadSymbol] = ev.target.result;
+                    renderGrid();
+                    if (!modalEl.classList.contains('hidden')) {
+                        populateModal(currentModalIndex);
+                    }
+                };
+                reader.readAsDataURL(file);
+                hiddenFileInput.value = '';
+            });
+
+            // Події модального вікна
+            modalCloseBtn.addEventListener('click', closeModal);
+            modalPrevBtn.addEventListener('click', () => navigateModal(-1));
+            modalNextBtn.addEventListener('click', () => navigateModal(1));
+            modalEl.addEventListener('click', (e) => {
+                if (e.target === modalEl) closeModal();
+            });
+
+            // Клавіатурна навігація
+            document.addEventListener('keydown', (e) => {
+                if (modalEl.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowLeft') navigateModal(-1);
+                if (e.key === 'ArrowRight') navigateModal(1);
+            });
+
+            // Стартовий рендер
+            renderGrid();
+        })();
+    </script>
+</body>
+</html>
